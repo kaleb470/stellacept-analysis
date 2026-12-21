@@ -10,9 +10,9 @@
 .method public constructor <init>(La5/b;Lk5/a;I)V
     .locals 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-    iput-object p1, p0, Lstella/scene/task/LocalMobSpawnTask;->a:La5/b;
-    iput-object p2, p0, Lstella/scene/task/LocalMobSpawnTask;->b:Lk5/a;
-    iput p3, p0, Lstella/scene/task/LocalMobSpawnTask;->c:I
+    iput-object p1, v15, Lstella/scene/task/LocalMobSpawnTask;->a:La5/b;
+    iput-object p2, v15, Lstella/scene/task/LocalMobSpawnTask;->b:Lk5/a;
+    iput p3, v15, Lstella/scene/task/LocalMobSpawnTask;->c:I
     return-void
 .end method
 
@@ -30,10 +30,10 @@
     if-ne v0, v1, :done
 
     sget-object v2, Lo5/i;->a:Lk5/a;
-    iget-object v3, p0, Lstella/scene/task/LocalMobSpawnTask;->b:Lk5/a;
+    iget-object v3, v15, Lstella/scene/task/LocalMobSpawnTask;->b:Lk5/a;
     if-ne v2, v3, :done
     iget-object v2, v3, Lk5/a;->f:Lcom/asobimo/framework/v;
-    if-ne v2, p1, :done
+    if-ne v2, v14, :done
 
     iget-object v4, v1, La5/b;->C:La4/m;
     if-eqz v4, :done
@@ -45,7 +45,7 @@
     iget-object v5, v2, Lu3/d0;->s:Lu3/l4;
     if-eqz v5, :done
 
-    iget v6, p0, Lstella/scene/task/LocalMobSpawnTask;->c:I
+    iget v6, v15, Lstella/scene/task/LocalMobSpawnTask;->c:I
     invoke-static {v6}, Lo5/l;->d(I)Lu3/r1;
     move-result-object v2
     if-eqz v2, :done
