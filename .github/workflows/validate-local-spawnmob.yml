@@ -1,0 +1,48 @@
+name: Validate local spawnmob APK
+
+on:
+  push:
+    branches:
+      - feature/local-spawnmob-chat
+    paths:
+      - "smali/**"
+      - "original/stellacept_1.2.9.apk"
+      - ".github/workflows/validate-local-spawnmob.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Install Apktool
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apktool
+
+      - name: Decode original APK
+        run: apktool d -f original/stellacept_1.2.9.apk -o decoded
+
+      - name: Replace primary DEX smali with repository source
+        run: |
+          test -d decoded/smali
+          cp -a smali/. decoded/smali/
+          test -f decoded/smali/o5/m0.smali
+          grep -q ':catch_bad_id' decoded/smali/o5/m0.smali
+          grep -q 'move-exception v0' decoded/smali/o5/m0.smali
+
+      - name: Rebuild APK
+        run: apktool b decoded -o stellacept-spawnmob-unsigned.apk
+
+      - name: Upload rebuilt APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: stellacept-spawnmob-unsigned
+          path: stellacept-spawnmob-unsigned.apk
+          if-no-files-found: error
+          retention-days: 7
