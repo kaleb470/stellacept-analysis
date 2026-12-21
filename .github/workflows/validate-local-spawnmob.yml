@@ -23,7 +23,12 @@ jobs:
       - name: Install Apktool
         run: |
           sudo apt-get update
-          sudo apt-get install -y apktool aapt2
+          sudo apt-get install -y apktool
+
+      - name: Install Android build tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'build-tools;36.0.0'
 
       - name: Decode original APK
         run: apktool d -f original/stellacept_1.2.9.apk -o decoded
@@ -37,7 +42,9 @@ jobs:
           grep -q 'move-exception v0' decoded/smali/o5/m0.smali
 
       - name: Rebuild APK
-        run: apktool b --use-aapt2 decoded -o stellacept-spawnmob-unsigned.apk
+        run: |
+          export PATH="$ANDROID_HOME/build-tools/36.0.0:$PATH"
+          apktool b --use-aapt2 decoded -o stellacept-spawnmob-unsigned.apk
 
       - name: Upload rebuilt APK
         uses: actions/upload-artifact@v4
