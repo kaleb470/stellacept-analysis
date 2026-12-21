@@ -19,10 +19,14 @@
 .method public onExecute(Lcom/asobimo/framework/v;)V
     .locals 22
 
-    if-eqz p1, :done
-    invoke-virtual {p1}, Lcom/asobimo/framework/v;->getScene()Lcom/asobimo/framework/b0;
+    # Move incoming parameters into low registers: conditional and standard
+    # field instructions cannot encode the high p0/p1 aliases here.
+    move-object/from16 v14, p1
+    move-object/from16 v15, p0
+    if-eqz v14, :done
+    invoke-virtual {v14}, Lcom/asobimo/framework/v;->getScene()Lcom/asobimo/framework/b0;
     move-result-object v0
-    iget-object v1, p0, Lstella/scene/task/LocalMobSpawnTask;->a:La5/b;
+    iget-object v1, v15, Lstella/scene/task/LocalMobSpawnTask;->a:La5/b;
     if-ne v0, v1, :done
 
     sget-object v2, Lo5/i;->a:Lk5/a;
