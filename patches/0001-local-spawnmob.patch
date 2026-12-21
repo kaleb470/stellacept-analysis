@@ -1,7 +1,7 @@
 diff --git a/smali/o5/k.smali b/smali/o5/k.smali
 --- a/smali/o5/k.smali
 +++ b/smali/o5/k.smali
-@@
+@@ -53619,1 +53619,7 @@
      :cond_0
 +    invoke-static {p0, p3}, Lo5/LocalMobSpawn;->a(La5/b;Ljava/lang/String;)Z
 +    move-result v2
