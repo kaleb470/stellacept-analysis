@@ -107,9 +107,8 @@
     const/4 v0, 0x0
     invoke-virtual {v10, v0}, Lp3/b;->V(I)V
 
-    const-string v0, "StellaSpawn"
-    const-string v1, "Local MOB created."
-    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    const-string v1, "MOB local creado."
+    invoke-static {v1}, Lo5/m0;->b(Ljava/lang/String;)V
 
     const/4 v0, 0x1
     return v0
@@ -119,51 +118,62 @@
     return v0
 
 :bad_usage
-    const-string v0, "StellaSpawn"
-    const-string v1, "Usage: /spawnmob <masterId>"
-    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const-string v1, "Uso: /spawnmob <masterId>"
+    invoke-static {v1}, Lo5/m0;->b(Ljava/lang/String;)V
     const/4 v0, 0x1
     return v0
 
 :bad_id
-    const-string v0, "StellaSpawn"
-    const-string v1, "Invalid MOB master ID."
-    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const-string v1, "ID de MOB no valido."
+    invoke-static {v1}, Lo5/m0;->b(Ljava/lang/String;)V
     const/4 v0, 0x1
     return v0
 
 :missing_master
-    const-string v0, "StellaSpawn"
-    const-string v1, "MOB master data not found."
-    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const-string v1, "No existen datos maestros para ese MOB."
+    invoke-static {v1}, Lo5/m0;->b(Ljava/lang/String;)V
     const/4 v0, 0x1
     return v0
 
 :no_scene_manager
-    const-string v0, "StellaSpawn"
-    const-string v1, "Scene manager is unavailable."
-    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const-string v1, "Gestor de escena no disponible."
+    invoke-static {v1}, Lo5/m0;->b(Ljava/lang/String;)V
     const/4 v0, 0x1
     return v0
 
 :no_player
-    const-string v0, "StellaSpawn"
-    const-string v1, "Player position is unavailable."
-    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const-string v1, "No se pudo obtener tu personaje."
+    invoke-static {v1}, Lo5/m0;->b(Ljava/lang/String;)V
     const/4 v0, 0x1
     return v0
 
 :no_position
-    const-string v0, "StellaSpawn"
-    const-string v1, "Player coordinates are unavailable."
-    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const-string v1, "No se pudieron leer tus coordenadas."
+    invoke-static {v1}, Lo5/m0;->b(Ljava/lang/String;)V
     const/4 v0, 0x1
     return v0
 
 :spawn_failed
-    const-string v0, "StellaSpawn"
-    const-string v1, "MOB creation did not register in the scene."
-    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const-string v1, "El MOB no se registro en la escena."
+    invoke-static {v1}, Lo5/m0;->b(Ljava/lang/String;)V
     const/4 v0, 0x1
     return v0
+.end method
+
+.method private static b(Ljava/lang/String;)V
+    .locals 3
+
+    const-string v0, "StellaSpawn"
+    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-static {}, Lcom/asobimo/framework/q;->getInstance()Lcom/asobimo/framework/q;
+    move-result-object v0
+
+    const/4 v1, 0x0
+    invoke-static {v0, p0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/widget/Toast;->show()V
+
+    return-void
 .end method
