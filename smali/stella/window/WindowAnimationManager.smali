@@ -1,0 +1,53 @@
+.class public Lstella/window/WindowAnimationManager;
+.super Ljava/lang/Object;
+.source "r8-map-id-8c742818341ec92f2f647479fcc4e9ddade2ae52490a7ee4b29c07282b01e7b0"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lstella/window/WindowAnimationManager$AnimeData;,
+        Lstella/window/WindowAnimationManager$AnimeWindowsData;
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    new-instance v0, Ljava/util/LinkedList;
+
+    .line 5
+    .line 6
+    invoke-direct {v0}, Ljava/util/LinkedList;-><init>()V
+
+    .line 7
+    .line 8
+    .line 9
+    new-instance v0, Ljava/util/ArrayList;
+
+    .line 10
+    .line 11
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 12
+    .line 13
+    .line 14
+    new-instance v0, Lstella/window/Window_Base;
+
+    .line 15
+    .line 16
+    invoke-direct {v0}, Lstella/window/Window_Base;-><init>()V
+
+    .line 17
+    .line 18
+    .line 19
+    return-void
+.end method

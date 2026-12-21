@@ -1,0 +1,59 @@
+.class public final Lcom/google/android/gms/common/api/internal/q0;
+.super Ljava/lang/Object;
+.source "r8-map-id-8c742818341ec92f2f647479fcc4e9ddade2ae52490a7ee4b29c07282b01e7b0"
+
+# interfaces
+.implements Lcom/google/android/gms/common/api/m;
+
+
+# instance fields
+.field public final synthetic a:Lcom/google/android/gms/common/api/internal/v;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/gms/common/api/internal/v;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Lcom/google/android/gms/common/api/internal/q0;->a:Lcom/google/android/gms/common/api/internal/v;
+
+    .line 5
+    .line 6
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onConnectionFailed(Lcom/google/android/gms/common/a;)V
+    .locals 1
+
+    .line 1
+    new-instance p1, Lcom/google/android/gms/common/api/Status;
+
+    .line 2
+    .line 3
+    const/16 v0, 0x8
+
+    .line 4
+    .line 5
+    invoke-direct {p1, v0}, Lcom/google/android/gms/common/api/Status;-><init>(I)V
+
+    .line 6
+    .line 7
+    .line 8
+    iget-object v0, p0, Lcom/google/android/gms/common/api/internal/q0;->a:Lcom/google/android/gms/common/api/internal/v;
+
+    .line 9
+    .line 10
+    invoke-virtual {v0, p1}, Lcom/google/android/gms/common/api/internal/BasePendingResult;->setResult(Lcom/google/android/gms/common/api/r;)V
+
+    .line 11
+    .line 12
+    .line 13
+    return-void
+.end method
