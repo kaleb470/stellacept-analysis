@@ -17,7 +17,7 @@
 .end method
 
 .method public onExecute(Lcom/asobimo/framework/v;)V
-    .locals 15
+    .locals 22
 
     if-eqz p1, :done
     invoke-virtual {p1}, Lcom/asobimo/framework/v;->getScene()Lcom/asobimo/framework/b0;
@@ -89,8 +89,15 @@
     iget v11, v12, Lcom/asobimo/opengl/f0;->z:F
     iget v12, v7, Lp3/b;->m:F
 
-    # Invoke the game's own local entity creation/initialization routine.
-    invoke-static/range {v1 .. v14}, Lo5/l;->a(La5/b;IIFFFF)V
+    # Pack the seven arguments into a contiguous range for invoke-static/range.
+    move-object/from16 v15, v1
+    move/from16 v16, v10
+    move/from16 v17, v6
+    move/from16 v18, v13
+    move/from16 v19, v14
+    move/from16 v20, v11
+    move/from16 v21, v12
+    invoke-static/range {v15 .. v21}, Lo5/l;->a(La5/b;IIFFFF)V
 
     :done
     return-void
