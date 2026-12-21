@@ -494,6 +494,21 @@
     .line 30
     move-result-object p1
 
+    invoke-virtual {p0}, Lstella/window/Window_Base;->w()La5/b;
+    move-result-object p2
+
+    invoke-virtual {p1}, Ljava/lang/StringBuffer;->toString()Ljava/lang/String;
+    move-result-object v0
+
+    invoke-static {p2, v0}, Lo5/m0;->a(La5/b;Ljava/lang/String;)Z
+    move-result v0
+
+    if-eqz v0, :cond_spawnmob_not_handled
+
+    iput v8, p0, Lstella/window/Window_Base;->F:I
+    return-void
+
+    :cond_spawnmob_not_handled
     .line 31
     invoke-virtual {p1}, Ljava/lang/StringBuffer;->length()I
 
