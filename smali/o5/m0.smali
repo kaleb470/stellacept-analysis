@@ -6,7 +6,7 @@
 
 
 .method public static a(La5/b;Ljava/lang/String;)Z
-    .locals 22
+    .locals 14
 
     if-eqz p0, :not_command
     if-eqz p1, :not_command
@@ -55,57 +55,62 @@
     move-result-object v10
     if-eqz v10, :no_player
 
-    sget v8, Lo5/m0;->b:I
-
-    :find_free_id
-    add-int/lit8 v8, v8, 0x1
-    invoke-virtual {v9, v8}, La4/m;->h(I)Lp3/b;
-    move-result-object v11
-    if-nez v11, :find_free_id
-
-    sput v8, Lo5/m0;->b:I
-
     iget-object v11, v10, Lp3/b;->i:Lcom/asobimo/opengl/f0;
     if-eqz v11, :no_position
 
     iget v12, v11, Lcom/asobimo/opengl/f0;->x:F
     iget v13, v11, Lcom/asobimo/opengl/f0;->y:F
-    iget v14, v11, Lcom/asobimo/opengl/f0;->z:F
+    iget v8, v11, Lcom/asobimo/opengl/f0;->z:F
     iget v15, v10, Lp3/b;->m:F
 
-    float-to-double v16, v15
-    invoke-static {v16, v17}, Ljava/lang/Math;->toRadians(D)D
-    move-result-wide v16
+    float-to-double v0, v15
+    invoke-static {v0, v1}, Ljava/lang/Math;->toRadians(D)D
+    move-result-wide v0
+    invoke-static {v0, v1}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v0
+    double-to-float v0, v0
 
-    invoke-static {v16, v17}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v18
-    double-to-float v18, v18
+    const/high16 v1, 0x40400000
+    mul-float/2addr v0, v1
+    sub-float/2addr v12, v0
 
-    const/high16 v20, 0x40400000
-    mul-float v18, v18, v20
-    sub-float/2addr v12, v18
+    float-to-double v0, v15
+    invoke-static {v0, v1}, Ljava/lang/Math;->toRadians(D)D
+    move-result-wide v0
+    invoke-static {v0, v1}, Ljava/lang/Math;->cos(D)D
+    move-result-wide v0
+    double-to-float v0, v0
+    const/high16 v1, 0x40400000
+    mul-float/2addr v0, v1
+    add-float/2addr v8, v0
 
-    invoke-static {v16, v17}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v18
-    double-to-float v18, v18
-    mul-float v18, v18, v20
-    add-float/2addr v14, v18
+    sget v0, Lo5/m0;->b:I
+
+    :find_free_id
+    add-int/lit8 v0, v0, 0x1
+    invoke-virtual {v9, v0}, La4/m;->h(I)Lp3/b;
+    move-result-object v1
+    if-eqz v1, :free_id_found
+    goto :find_free_id
+
+:free_id_found
+    sput v0, Lo5/m0;->b:I
+    move v1, v0
 
     move-object v0, p0
-    move v1, v8
     move v2, v7
     move v3, v12
     move v4, v13
-    move v5, v14
+    move v5, v8
     move v6, v15
     invoke-static/range {v0 .. v6}, Lo5/l;->a(La5/b;IIFFFF)V
 
-    invoke-virtual {v9, v8}, La4/m;->h(I)Lp3/b;
-    move-result-object v10
-    if-eqz v10, :spawn_failed
+    invoke-virtual {v9, v1}, La4/m;->h(I)Lp3/b;
+    move-result-object v2
+    if-eqz v2, :spawn_failed
 
     const/4 v0, 0x0
-    invoke-virtual {v10, v0}, Lp3/b;->V(I)V
+    invoke-virtual {v2, v0}, Lp3/b;->V(I)V
 
     const-string v1, "MOB local creado."
     invoke-static {v1}, Lo5/m0;->b(Ljava/lang/String;)V
