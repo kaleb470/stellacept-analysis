@@ -40,7 +40,7 @@
     invoke-static {v5}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
     move-result v7
     :try_end_0
-    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :bad_id
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_bad_id
 
     if-lez v7, :bad_id
 
@@ -122,6 +122,10 @@
     invoke-static {v1}, Lo5/m0;->b(Ljava/lang/String;)V
     const/4 v0, 0x1
     return v0
+
+:catch_bad_id
+    move-exception v0
+    goto :bad_id
 
 :bad_id
     const-string v1, "ID de MOB no valido."
