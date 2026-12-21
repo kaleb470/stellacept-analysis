@@ -278,34 +278,33 @@
 .end method
 
 .method public static d(I)Lu3/r1;
-    .locals 3
+    .locals 1
 
+    .line 1
     if-nez p0, :cond_0
 
+    .line 2
+    .line 3
     const/4 p0, 0x0
+
+    .line 4
     return-object p0
 
+    .line 5
     :cond_0
     sget-object v0, Lz4/b0;->b:Lu3/d0;
 
+    .line 6
+    .line 7
     invoke-virtual {v0, p0}, Lu3/d0;->A(I)Lu3/r1;
 
-    move-result-object v0
+    .line 8
+    .line 9
+    .line 10
+    move-result-object p0
 
-    if-nez v0, :cond_1
-
-    invoke-static {p0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
-    move-result-object v1
-
-    const-string v2, "MOB master data not found: "
-    invoke-virtual {v2, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
-    move-result-object v1
-
-    const-string v2, "SSEventMOB"
-    invoke-static {v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
-    :cond_1
-    return-object v0
+    .line 11
+    return-object p0
 .end method
 
 .method public static e(Lu3/r1;)I
