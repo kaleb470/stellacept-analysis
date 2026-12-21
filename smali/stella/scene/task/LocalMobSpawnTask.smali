@@ -10,9 +10,9 @@
 .method public constructor <init>(La5/b;Lk5/a;I)V
     .locals 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-    iput-object p1, v15, Lstella/scene/task/LocalMobSpawnTask;->a:La5/b;
-    iput-object p2, v15, Lstella/scene/task/LocalMobSpawnTask;->b:Lk5/a;
-    iput p3, v15, Lstella/scene/task/LocalMobSpawnTask;->c:I
+    iput-object p1, p0, Lstella/scene/task/LocalMobSpawnTask;->a:La5/b;
+    iput-object p2, p0, Lstella/scene/task/LocalMobSpawnTask;->b:Lk5/a;
+    iput p3, p0, Lstella/scene/task/LocalMobSpawnTask;->c:I
     return-void
 .end method
 
