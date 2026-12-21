@@ -48,7 +48,7 @@ $Insert = "invoke-static {p0, p3}, Lo5/LocalMobSpawn;->a(La5/b;Ljava/lang/String
           "    const/4 v0, 0x1" + "`r`n" +
           "    return v0" + "`r`n" +
           "    :spawnmob_continue" + "`r`n" + "    "
-[System.IO.File]::WriteAllText($ChatFile, $Before + $Insert + $After, [System.Text.Encoding]::UTF8)
+[System.IO.File]::WriteAllText($ChatFile, $Before + $Insert + $After, (New-Object System.Text.UTF8Encoding($false)))
 
 Write-Host "[4/4] Reconstruyendo APK sin firmar..."
 $OutDir = Split-Path -Parent $OutputApk
