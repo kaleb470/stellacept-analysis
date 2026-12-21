@@ -46,10 +46,19 @@ jobs:
           export PATH="$ANDROID_HOME/build-tools/36.0.0:$PATH"
           apktool b --use-aapt2 decoded -o stellacept-spawnmob-unsigned.apk
 
+      - name: Sign APK with temporary test key
+        run: |
+          keytool -genkeypair -v -keystore test.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          export PATH="$ANDROID_HOME/build-tools/36.0.0:$PATH"
+          apksigner sign --ks test.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out stellacept-spawnmob-signed.apk stellacept-spawnmob-unsigned.apk
+          apksigner verify --verbose stellacept-spawnmob-signed.apk
+
       - name: Upload rebuilt APK
         uses: actions/upload-artifact@v4
         with:
-          name: stellacept-spawnmob-unsigned
-          path: stellacept-spawnmob-unsigned.apk
+          name: stellacept-spawnmob-build
+          path: |
+            stellacept-spawnmob-unsigned.apk
+            stellacept-spawnmob-signed.apk
           if-no-files-found: error
           retention-days: 7
