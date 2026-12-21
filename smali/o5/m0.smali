@@ -1,0 +1,169 @@
+.class public final Lo5/m0;
+.super Ljava/lang/Object;
+
+
+.field private static b:I = 0x70000000
+
+
+.method public static a(La5/b;Ljava/lang/String;)Z
+    .locals 22
+
+    if-eqz p0, :not_command
+    if-eqz p1, :not_command
+
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+    move-result-object v0
+
+    const-string v1, "\\s+"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+    move-result-object v2
+
+    array-length v3, v2
+    if-eqz v3, :not_command
+
+    const/4 v4, 0x0
+    aget-object v5, v2, v4
+
+    const-string v6, "/spawnmob"
+    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v5
+
+    if-eqz v5, :not_command
+
+    const/4 v6, 0x2
+    if-ne v3, v6, :bad_usage
+
+    const/4 v4, 0x1
+    aget-object v5, v2, v4
+
+    :try_start_0
+    invoke-static {v5}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+    move-result v7
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :bad_id
+
+    if-lez v7, :bad_id
+
+    invoke-static {v7}, Lo5/l;->d(I)Lu3/r1;
+    move-result-object v8
+    if-eqz v8, :missing_master
+
+    iget-object v9, p0, La5/b;->C:La4/m;
+    if-eqz v9, :no_scene_manager
+
+    invoke-static {p0}, Lo5/n;->o(La5/b;)Lp3/l;
+    move-result-object v10
+    if-eqz v10, :no_player
+
+    sget v8, Lo5/m0;->b:I
+
+    :find_free_id
+    add-int/lit8 v8, v8, 0x1
+    invoke-virtual {v9, v8}, La4/m;->h(I)Lp3/b;
+    move-result-object v11
+    if-nez v11, :find_free_id
+
+    sput v8, Lo5/m0;->b:I
+
+    iget-object v11, v10, Lp3/b;->i:Lcom/asobimo/opengl/f0;
+    if-eqz v11, :no_position
+
+    iget v12, v11, Lcom/asobimo/opengl/f0;->x:F
+    iget v13, v11, Lcom/asobimo/opengl/f0;->y:F
+    iget v14, v11, Lcom/asobimo/opengl/f0;->z:F
+    iget v15, v10, Lp3/b;->m:F
+
+    float-to-double v16, v15
+    invoke-static {v16, v17}, Ljava/lang/Math;->toRadians(D)D
+    move-result-wide v16
+
+    invoke-static {v16, v17}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v18
+    double-to-float v18, v18
+
+    const/high16 v20, 0x40400000
+    mul-float v18, v18, v20
+    sub-float/2addr v12, v18
+
+    invoke-static {v16, v17}, Ljava/lang/Math;->cos(D)D
+    move-result-wide v18
+    double-to-float v18, v18
+    mul-float v18, v18, v20
+    add-float/2addr v14, v18
+
+    move-object v0, p0
+    move v1, v8
+    move v2, v7
+    move v3, v12
+    move v4, v13
+    move v5, v14
+    move v6, v15
+    invoke-static/range {v0 .. v6}, Lo5/l;->a(La5/b;IIFFFF)V
+
+    invoke-virtual {v9, v8}, La4/m;->h(I)Lp3/b;
+    move-result-object v10
+    if-eqz v10, :spawn_failed
+
+    const/4 v0, 0x0
+    invoke-virtual {v10, v0}, Lp3/b;->V(I)V
+
+    const-string v0, "StellaSpawn"
+    const-string v1, "Local MOB created."
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/4 v0, 0x1
+    return v0
+
+:not_command
+    const/4 v0, 0x0
+    return v0
+
+:bad_usage
+    const-string v0, "StellaSpawn"
+    const-string v1, "Usage: /spawnmob <masterId>"
+    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const/4 v0, 0x1
+    return v0
+
+:bad_id
+    const-string v0, "StellaSpawn"
+    const-string v1, "Invalid MOB master ID."
+    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const/4 v0, 0x1
+    return v0
+
+:missing_master
+    const-string v0, "StellaSpawn"
+    const-string v1, "MOB master data not found."
+    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const/4 v0, 0x1
+    return v0
+
+:no_scene_manager
+    const-string v0, "StellaSpawn"
+    const-string v1, "Scene manager is unavailable."
+    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const/4 v0, 0x1
+    return v0
+
+:no_player
+    const-string v0, "StellaSpawn"
+    const-string v1, "Player position is unavailable."
+    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const/4 v0, 0x1
+    return v0
+
+:no_position
+    const-string v0, "StellaSpawn"
+    const-string v1, "Player coordinates are unavailable."
+    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const/4 v0, 0x1
+    return v0
+
+:spawn_failed
+    const-string v0, "StellaSpawn"
+    const-string v1, "MOB creation did not register in the scene."
+    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const/4 v0, 0x1
+    return v0
+.end method
