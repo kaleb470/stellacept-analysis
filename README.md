@@ -1,38 +1,56 @@
 # Stellacept 1.2.9 — local /spawnmob patch (WIP)
 
-This branch contains a **work-in-progress source patch and Windows build helper**. It does not contain a prebuilt or tested APK. The original APK in `original/stellacept_1.2.9.apk` and the `main` branch remain unchanged.
+This branch contains source files and Windows scripts for a **work-in-progress client-side patch**. It does not contain a ready-to-install APK. The original APK at `original/stellacept_1.2.9.apk` is not modified.
 
-## Files
-- `smali/o5/LocalMobSpawn.smali`: parses and intercepts `/spawnmob ID`.
-- `smali/stella/scene/task/LocalMobSpawnTask.smali`: queued local spawn implementation.
-- `patches/0001-local-spawnmob.patch`: equivalent manual chat interception hunk.
-- `build-local-spawn.ps1`: decodes the original APK, copies the new classes, inserts the chat hook, and rebuilds an unsigned APK.
-- `build-local-spawn.bat`: Windows launcher for the PowerShell script.
+## Repository contents
+
+- `smali/o5/LocalMobSpawn.smali` — recognizes and consumes `/spawnmob ID`.
+- `smali/stella/scene/task/LocalMobSpawnTask.smali` — queues the local entity creation on the game's scene-task queue and calls the game's existing mob initialization routine.
+- `patches/0001-local-spawnmob.patch` — reference diff for the chat interception.
+- `build-local-spawn.ps1` / `.bat` — decodes the original APK, copies the new classes, patches the chat method and rebuilds an unsigned APK.
+- `sign-local-spawn.ps1` / `.bat` — optionally zipaligns, signs and verifies the rebuilt APK.
 
 ## Build on Windows
 
-Install Java and download Apktool's `apktool.jar`. Keep the original APK unchanged. From a terminal in this repository, run:
+Install:
+1. Java (JDK).
+2. Apktool (download the `.jar`).
+3. Android SDK Build Tools, which provide `apksigner` and optionally `zipalign`.
 
-```bat
-build-local-spawn.bat "original\stellacept_1.2.9.apk" "C:\tools\apktool.jar" "build\stellacept-local-spawn-unsigned.apk"
+Open PowerShell in this repository folder. Example (adjust paths to your computer):
+
+```powershell
+. build-local-spawn.bat "original\stellacept_1.2.9.apk" "C:\Tools\apktool.jar" "build\stellacept-local-spawn-unsigned.apk"
 ```
 
-The script recreates `build-local-spawn\decoded` and writes an **unsigned** APK to the output path. It aborts if the expected chat method or insertion point is not found.
+The command above should be typed without the space after the dot; the canonical command is:
 
-Then use Android SDK Build Tools' `zipalign` and `apksigner` to align and sign the APK with a test key. For example, with the tools on PATH:
-
-```bat
-zipalign -f -v 4 "build\stellacept-local-spawn-unsigned.apk" "build\stellacept-local-spawn-aligned.apk"
-apksigner sign --ks "test-keystore.jks" --out "build\stellacept-local-spawn-signed.apk" "build\stellacept-local-spawn-aligned.apk"
-apksigner verify --verbose "build\stellacept-local-spawn-signed.apk"
+```powershell
+.\build-local-spawn.bat "original\stellacept_1.2.9.apk" "C:\Tools\apktool.jar" "build\stellacept-local-spawn-unsigned.apk"
 ```
 
-A test keystore can be created with Java's `keytool`; keep its password private. Android will not install this build as an update over the store-signed app because the signing certificate differs. Use a separate test install/device/profile as appropriate.
+If the script finishes, it creates an **unsigned** APK. A successful Apktool build is not proof that the modification works in the game.
 
-## Important status — read before building
+## Create a signing key (one time)
 
-The Smali files and automation script are **not yet validated by an actual Apktool decode/build or an Android runtime test**. The script automates file placement and the chat insertion; it does not prove that the new Smali assembles or that the game behavior is correct. If Apktool reports a Smali error, do not install the APK; share the complete error output so the exact source can be corrected.
+Use `keytool` from your JDK. Keep the keystore and its passwords private and make a backup:
 
-The intended behavior is local-client-only: consume `/spawnmob ID`, queue work on the game's scene-task queue, calculate a point three units in front of the player, and call the game's existing local entity creation routine. No custom spawn network packet is intentionally created by this patch. Runtime behavior and side effects still require testing in the isolated test environment.
+```powershell
+keytool -genkeypair -v -keystore stellacept-test.jks -alias stellacept-test -keyalg RSA -keysize 2048 -validity 10000
+```
 
-**Do not use this WIP build on your main account/client.**
+## Sign and verify
+
+Example (use the actual Android SDK Build Tools version folder on your PC):
+
+```powershell
+.\sign-local-spawn.bat "build\stellacept-local-spawn-unsigned.apk" "C:\Android\build-tools\XX.X.X\apksigner.bat" "stellacept-test.jks" "stellacept-test" "build\stellacept-local-spawn-signed.apk" "C:\Android\build-tools\XX.X.X\zipalign.exe"
+```
+
+The signing script asks for the keystore and key passwords, then runs `apksigner verify`. If you omit the optional zipalign path, it signs without running zipalign.
+
+## Important validation status
+
+**WIP / NOT VERIFIED / NOT A RELEASE.** These files have not yet been assembled with a Smali assembler, rebuilt with Apktool in a clean environment, or tested in-game. The scripts are provided to make the workflow repeatable, but the Smali register layout, exact runtime behavior, and APK multi-dex placement still require validation. Do not install this build over your everyday game client. Use a separate test installation/device and keep the original APK.
+
+The intended behavior is local-only: intercept the command before the normal chat sender, enqueue work on the game thread, and call the existing local entity creation routine. This is the intended design, not a claim that runtime testing has already proven every side effect.
