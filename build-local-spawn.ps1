@@ -42,15 +42,18 @@ $CallPos = $Text.IndexOf($Call, $Anchor)
 if ($CallPos -lt 0 -or ($CallPos - $Anchor) -gt 300) { throw "El código del chat no coincide con la versión esperada; se cancela el parche." }
 $Before = $Text.Substring(0, $CallPos)
 $After = $Text.Substring($CallPos)
-if ($Before.Contains("Lo5/LocalMobSpawn;->a(La5/b;Ljava/lang/String;)Z")) { throw "El parche parece estar aplicado ya. Usa una carpeta de trabajo limpia." }
-$Insert = "invoke-static {}, Lo5/LocalMobSpawnTrace;->a()V" + "`r`n" +
-          "    invoke-static {p0, p3}, Lo5/LocalMobSpawn;->a(La5/b;Ljava/lang/String;)Z" + "`r`n" +
-          "    move-result v2" + "`r`n" +
-          "    if-eqz v2, :spawnmob_continue" + "`r`n" +
-          "    const/4 v0, 0x1" + "`r`n" +
-          "    return v0" + "`r`n" +
-          "    :spawnmob_continue" + "`r`n" + "    "
-[System.IO.File]::WriteAllText($ChatFile, $Before + $Insert + $After, ([System.Text.UTF8Encoding]::new($false)))
+if ($Before.Contains("Lo5/LocalMobSpawn;->a(La5/b;Ljava/lang/String;)Z")) {
+    Write-Host "La interceptación local ya está presente; no se duplica."
+} else {
+    $Insert = "invoke-static {}, Lo5/LocalMobSpawnTrace;->a()V" + "`r`n" +
+              "    invoke-static {p0, p3}, Lo5/LocalMobSpawn;->a(La5/b;Ljava/lang/String;)Z" + "`r`n" +
+              "    move-result v2" + "`r`n" +
+              "    if-eqz v2, :spawnmob_continue" + "`r`n" +
+              "    const/4 v0, 0x1" + "`r`n" +
+              "    return v0" + "`r`n" +
+              "    :spawnmob_continue" + "`r`n" + "    "
+    [System.IO.File]::WriteAllText($ChatFile, $Before + $Insert + $After, ([System.Text.UTF8Encoding]::new($false)))
+}
 
 Write-Host "[4/4] Reconstruyendo APK sin firmar..."
 $OutDir = Split-Path -Parent $OutputApk
