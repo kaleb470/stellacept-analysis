@@ -7,6 +7,7 @@
 .method public static a(La5/b;Ljava/lang/String;)Z
     .locals 7
 
+    invoke-static {}, Lo5/LocalMobSpawnTrace;->b()V
     if-eqz p1, :not_command
 
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -16,6 +17,7 @@
     invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
     move-result v2
     if-eqz v2, :not_command
+    invoke-static {}, Lo5/LocalMobSpawnTrace;->c()V
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
     move-result v2
@@ -36,6 +38,8 @@
     :try_start_0
     invoke-static {v4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
     move-result v5
+    invoke-static {}, Lo5/LocalMobSpawnTrace;->d()V
+    invoke-static {v5}, Lo5/LocalMobSpawnTrace;->m(I)V
     if-eqz p0, :consume
     invoke-static {}, Lcom/asobimo/framework/q;->getInstance()Lcom/asobimo/framework/q;
     move-result-object v1
@@ -54,6 +58,7 @@
     new-instance v3, Lstella/scene/task/LocalMobSpawnTask;
     invoke-direct {v3, p0, v1, v5}, Lstella/scene/task/LocalMobSpawnTask;-><init>(La5/b;Lk5/a;I)V
     invoke-virtual {v2, v3}, Lcom/asobimo/framework/v;->addSceneTask(Lcom/asobimo/framework/c0;)V
+    invoke-static {}, Lo5/LocalMobSpawnTrace;->e()V
     :try_end_0
     .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :bad_number
 
