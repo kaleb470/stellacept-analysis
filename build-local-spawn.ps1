@@ -43,7 +43,8 @@ if ($CallPos -lt 0 -or ($CallPos - $Anchor) -gt 300) { throw "El código del cha
 $Before = $Text.Substring(0, $CallPos)
 $After = $Text.Substring($CallPos)
 if ($Before.Contains("Lo5/LocalMobSpawn;->a(La5/b;Ljava/lang/String;)Z")) { throw "El parche parece estar aplicado ya. Usa una carpeta de trabajo limpia." }
-$Insert = "invoke-static {p0, p3}, Lo5/LocalMobSpawn;->a(La5/b;Ljava/lang/String;)Z" + "`r`n" +
+$Insert = "invoke-static {}, Lo5/LocalMobSpawnTrace;->a()V" + "`r`n" +
+          "    invoke-static {p0, p3}, Lo5/LocalMobSpawn;->a(La5/b;Ljava/lang/String;)Z" + "`r`n" +
           "    move-result v2" + "`r`n" +
           "    if-eqz v2, :spawnmob_continue" + "`r`n" +
           "    const/4 v0, 0x1" + "`r`n" +
