@@ -53618,6 +53618,13 @@
     .line 13
     :cond_0
     invoke-static {}, Lo5/LocalMobSpawnTrace;->a()V
+    invoke-static {}, Lo5/LocalMobSpawnTrace;->a()V
+invoke-static {p0, p3}, Lo5/LocalMobSpawn;->a(La5/b;Ljava/lang/String;)Z
+move-result v2
+if-eqz v2, :spawnmob_continue
+const/4 v0, 0x1
+return v0
+:spawnmob_continue
     invoke-static {}, La4/i0;->m()Z
 
     .line 14
