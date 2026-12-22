@@ -19,6 +19,7 @@
 .method public onExecute(Lcom/asobimo/framework/v;)V
     .locals 22
 
+    invoke-static {}, Lo5/LocalMobSpawnTrace;->f()V
     # Move incoming parameters into low registers: conditional and standard
     # field instructions cannot encode the high p0/p1 aliases here.
     move-object/from16 v14, p1
@@ -34,6 +35,7 @@
     if-ne v2, v3, :done
     iget-object v2, v3, Lk5/a;->f:Lcom/asobimo/framework/v;
     if-ne v2, v14, :done
+    invoke-static {}, Lo5/LocalMobSpawnTrace;->g()V
 
     iget-object v4, v1, La5/b;->C:La4/m;
     if-eqz v4, :done
@@ -49,10 +51,12 @@
     invoke-static {v6}, Lo5/l;->d(I)Lu3/r1;
     move-result-object v2
     if-eqz v2, :done
+    invoke-static {}, Lo5/LocalMobSpawnTrace;->h()V
 
     invoke-static {v1}, Lo5/n;->o(La5/b;)Lp3/l;
     move-result-object v7
     if-eqz v7, :done
+    invoke-static {}, Lo5/LocalMobSpawnTrace;->i()V
 
     iget-object v8, v7, Lp3/b;->i:Lcom/asobimo/opengl/f0;
     if-eqz v8, :done
@@ -101,7 +105,9 @@
     move/from16 v19, v14
     move/from16 v20, v11
     move/from16 v21, v12
+    invoke-static {}, Lo5/LocalMobSpawnTrace;->j()V
     invoke-static/range {v15 .. v21}, Lo5/l;->a(La5/b;IIFFFF)V
+    invoke-static {}, Lo5/LocalMobSpawnTrace;->k()V
 
     :done
     return-void
