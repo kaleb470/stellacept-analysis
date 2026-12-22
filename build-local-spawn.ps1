@@ -28,6 +28,7 @@ $TargetTask = Join-Path $Decoded "smali\stella\scene\task"
 New-Item -ItemType Directory -Force -Path $TargetO5,$TargetTask | Out-Null
 Copy-Item (Join-Path $Root "smali\o5\LocalMobSpawn.smali") $TargetO5
 Copy-Item (Join-Path $Root "smali\stella\scene\task\LocalMobSpawnTask.smali") $TargetTask
+Copy-Item (Join-Path $Root "smali\o5\LocalMobSpawnTrace.smali") $TargetO5
 
 Write-Host "[3/4] Insertando interceptación en el chat..."
 $ChatFile = Join-Path $Decoded "smali\o5\k.smali"
