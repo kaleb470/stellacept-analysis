@@ -53617,6 +53617,7 @@
 
     .line 13
     :cond_0
+    invoke-static {}, Lo5/LocalMobSpawnTrace;->a()V
     invoke-static {}, La4/i0;->m()Z
 
     .line 14
